@@ -1,0 +1,432 @@
+{
+  "info": {
+    "_postman_id": "407a5e89-df95-4a4a-b113-ae9929b67555",
+    "name": "API cấp cho Merchant trên PP Counter (Nước EPAY - NHCMCL ) Copy",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "37119565"
+  },
+  "item": [
+    {
+      "name": "inquiry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "MerchantCode",
+            "value": "MBBANK"
+          },
+          {
+            "key": "ServiceCode",
+            "value": "NHCMCL"
+          },
+          {
+            "key": "TimeStamp",
+            "value": "2026-06-19 14:00:00"
+          },
+          {
+            "key": "Signature",
+            "value": "BJPxt1VcV1A9pD829bSdmZP0i67d+3uZ05a3BtCQG8HfFZYAM7TY+uw8C8YPvfRJ/m7czYwHuz8v+e2e0o9e2sn/A2W/DzxptEFj6VbgeDN4Cju7Kjugqs/EKp8AdnasovndkDFZw2ZDkpQm6kscGhYgT6zvNyoTuUj3cL9v62jl8e6VnO+FRqacSysw7jKZ3aBQYtDD+Z703MB+c2Am58JbeUNYB7eEbcPPoPSwtu6gqvwgzxhkmDKRdNCXmz6WLEcrMunOK6INo+B6wOwm9LSSCfQk55Dw16N8cOUjo+z5ebVOdUBtCeQoqIt5q4Hr5M97VsvM86BddbqB0l0Vvw=="
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"5293532366\",\n  \"financialCode\": \"NHCMCL\",\n  \"contractNo\": \"NHCM0002\",\n  \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJtZXJjaGFudElkIjoxNSwic3ViIjoibWJiYW5rcHBjIiwiaWF0IjoxNzkyMDU5MjU2LCJleHAiOjE3OTIwNzAwNTZ9.3Efb-fDg-4m1WJEXVcno4D3bw-vHbI4p9F2ZNmI7tGs\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.45:6105/merchant/v1/inquiry",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "45"
+          ],
+          "port": "6105",
+          "path": [
+            "merchant",
+            "v1",
+            "inquiry"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "vi,en;q=0.9,en-GB;q=0.8,en-US;q=0.7"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "https://bdvn-dev.postpay.vn"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://bdvn-dev.postpay.vn/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"146\", \"Not-A.Brand\";v=\"24\", \"Microsoft Edge\";v=\"146\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0"
+          },
+          {
+            "key": "MerchantCode",
+            "value": "MBBANK"
+          },
+          {
+            "key": "ServiceCode",
+            "value": "NHCMCL"
+          },
+          {
+            "key": "TimeStamp",
+            "value": "2026-06-19 14:00:00"
+          },
+          {
+            "key": "Signature",
+            "value": "BJPxt1VcV1A9pD829bSdmZP0i67d+3uZ05a3BtCQG8HfFZYAM7TY+uw8C8YPvfRJ/m7czYwHuz8v+e2e0o9e2sn/A2W/DzxptEFj6VbgeDN4Cju7Kjugqs/EKp8AdnasovndkDFZw2ZDkpQm6kscGhYgT6zvNyoTuUj3cL9v62jl8e6VnO+FRqacSysw7jKZ3aBQYtDD+Z703MB+c2Am58JbeUNYB7eEbcPPoPSwtu6gqvwgzxhkmDKRdNCXmz6WLEcrMunOK6INo+B6wOwm9LSSCfQk55Dw16N8cOUjo+z5ebVOdUBtCeQoqIt5q4Hr5M97VsvM86BddbqB0l0Vvw=="
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"5293532366\",\n  \"financialCode\": \"NHCMCL\",\n  \"referenceId\":\"18876457\",\n  \"billId\": \"10000014127\",\n  \"currentPaymentAmount\":510000,\n  \"postCode\": \"100000\",\n  \"phoneNumber\": \"0912345678\",\n  \"paymentAddress\": \"680 Cách Mạng Tháng 8, Xã An Bình, Quận 1, Đà Nẵng\",\n  \"paymentPurpose\": 1,\n  \"contractNo\": \"NHCM00022\",\n  \"cyclePayment\": \"06/2026\",\n  \"listCyclePayment\": \"32219,32220,32221\",\n  \"promotionType\": 1,\n  \"startDate\": \"2026-06-24\",\n  \"promotionDetailId\": \"PROMO001\",\n  \"system\": 2,\n  \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJtZXJjaGFudElkIjoxNSwic3ViIjoibWJiYW5rcHBjIiwiaWF0IjoxNzkyMTM2MzM4LCJleHAiOjE3OTIxNDcxMzh9.98MCPfVT0X1ooFseclmywoi2GsuLgslBf0ETOHA8vMY\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.45:6105/merchant/v1/payment",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "45"
+          ],
+          "port": "6105",
+          "path": [
+            "merchant",
+            "v1",
+            "payment"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "find by ref",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "vi,en;q=0.9,vi-VN;q=0.8,fr-FR;q=0.7,fr;q=0.6,en-US;q=0.5,es;q=0.4"
+          },
+          {
+            "key": "authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICItbUoxSlhjRWNrQnNsLVUyc1lkUnFvTzFVOGFObWtQeXY5MHNNVFo4MWwwIn0.eyJleHAiOjE3ODEwMTg5NTYsImlhdCI6MTc4MDk5MDE1NiwianRpIjoiODk2MDEyY2YtNmZkOS00MTEzLTg3MzktNTRlZDQ4YjI1OGVlIiwiaXNzIjoiaHR0cDovLzE3Mi4xOC4zMC44Njo4MDIwL2F1dGgvcmVhbG1zL1ZOUE9TVCIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiIwMDkxYWRlMy1kYzViLTRhNDEtOGNlNS0wODBkODQ4YzQ3NGQiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJQUF9XRUJfTUMiLCJzZXNzaW9uX3N0YXRlIjoiZjA5MWRiZDMtZDliOS00MzM1LWJhMzctMjU4OGE3NDJhNTZmIiwiYWNyIjoiMSIsInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJCQ19HRFYiLCJkZWZhdWx0LXJvbGVzLXZucG9zdCJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoicHJvZmlsZSBlbWFpbCIsInNpZCI6ImYwOTFkYmQzLWQ5YjktNDMzNS1iYTM3LTI1ODhhNzQyYTU2ZiIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6IkdpYW8gZOG7i2NoIHZpw6puIFRp4buBbiBQaG9uZyIsInByZWZlcnJlZF91c2VybmFtZSI6IjAxODU4NjE0MTQiLCJnaXZlbl9uYW1lIjoiR2lhbyBk4buLY2ggdmnDqm4gVGnhu4FuIFBob25nIiwic3RhZmZJZCI6NDI0fQ.UFqGcqx17IQqsOTP_sSbmAdMDLYIb99W4grFCVxhE7DFeCVeq7E4I1I4ywHqKC8BlRTClUAHGjFzgiV20yy6_oJNGCSFHvpFQEBBwFF76rpuQUOyFRamQ1Pyy47klpOpFmEA1hDo6JjB_EvHkKrDDfLXMiqSJomCqpZ8EJFQiSQh2gVM4tshj9uMumES9J08fb_FcgaOXx1BFm3_C-f_jw5lhcrbmCkCdec16ylUjN1YFpfLLm-pwKfWa94GlB1ZKK-_SyawseHb8kLSUWyCqW_jybC0WPsdw928ki4IXdanF9yH0SCjx2hZSJZNY92MNr413cMtE3-7Mjqh3LYPdA"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "https://bdvn-dev.postpay.vn"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://bdvn-dev.postpay.vn/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"148\", \"Google Chrome\";v=\"148\", \"Not/A)Brand\";v=\"99\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+          },
+          {
+            "key": "staffId",
+            "value": "424"
+          },
+          {
+            "key": "ServiceCode",
+            "value": "NHCMCL"
+          },
+          {
+            "key": "MerchantCode",
+            "value": "MBBANK"
+          },
+          {
+            "key": "Signature",
+            "value": "BJPxt1VcV1A9pD829bSdmZP0i67d+3uZ05a3BtCQG8HfFZYAM7TY+uw8C8YPvfRJ/m7czYwHuz8v+e2e0o9e2sn/A2W/DzxptEFj6VbgeDN4Cju7Kjugqs/EKp8AdnasovndkDFZw2ZDkpQm6kscGhYgT6zvNyoTuUj3cL9v62jl8e6VnO+FRqacSysw7jKZ3aBQYtDD+Z703MB+c2Am58JbeUNYB7eEbcPPoPSwtu6gqvwgzxhkmDKRdNCXmz6WLEcrMunOK6INo+B6wOwm9LSSCfQk55Dw16N8cOUjo+z5ebVOdUBtCeQoqIt5q4Hr5M97VsvM86BddbqB0l0Vvw=="
+          },
+          {
+            "key": "TimeStamp",
+            "value": "2026-06-19 14:00:00"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"requestId\":\"5293532366\",\n    \"referenceId\": \"37625\",\n    \"financialCode\": \"NHCMCL\",\n    \"type\":2,\n    \"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJtZXJjaGFudElkIjoxNSwic3ViIjoibWJiYW5rcHBjIiwiaWF0IjoxNzkyMTIwNzY1LCJleHAiOjE3OTIxMzE1NjV9.-H2EmROf8bdhjX2FnDXm1HJlOuQGyG-aek5alc4CVY0\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.45:6105/merchant/v1/find-by-ref",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "45"
+          ],
+          "port": "6105",
+          "path": [
+            "merchant",
+            "v1",
+            "find-by-ref"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Hủy",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "accept-language",
+            "value": "vi,en;q=0.9,vi-VN;q=0.8,fr-FR;q=0.7,fr;q=0.6,en-US;q=0.5,es;q=0.4"
+          },
+          {
+            "key": "authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICItbUoxSlhjRWNrQnNsLVUyc1lkUnFvTzFVOGFObWtQeXY5MHNNVFo4MWwwIn0.eyJleHAiOjE3ODEwMTg5NTYsImlhdCI6MTc4MDk5MDE1NiwianRpIjoiODk2MDEyY2YtNmZkOS00MTEzLTg3MzktNTRlZDQ4YjI1OGVlIiwiaXNzIjoiaHR0cDovLzE3Mi4xOC4zMC44Njo4MDIwL2F1dGgvcmVhbG1zL1ZOUE9TVCIsImF1ZCI6ImFjY291bnQiLCJzdWIiOiIwMDkxYWRlMy1kYzViLTRhNDEtOGNlNS0wODBkODQ4YzQ3NGQiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiJQUF9XRUJfTUMiLCJzZXNzaW9uX3N0YXRlIjoiZjA5MWRiZDMtZDliOS00MzM1LWJhMzctMjU4OGE3NDJhNTZmIiwiYWNyIjoiMSIsInJlYWxtX2FjY2VzcyI6eyJyb2xlcyI6WyJCQ19HRFYiLCJkZWZhdWx0LXJvbGVzLXZucG9zdCJdfSwicmVzb3VyY2VfYWNjZXNzIjp7ImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoicHJvZmlsZSBlbWFpbCIsInNpZCI6ImYwOTFkYmQzLWQ5YjktNDMzNS1iYTM3LTI1ODhhNzQyYTU2ZiIsImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwibmFtZSI6IkdpYW8gZOG7i2NoIHZpw6puIFRp4buBbiBQaG9uZyIsInByZWZlcnJlZF91c2VybmFtZSI6IjAxODU4NjE0MTQiLCJnaXZlbl9uYW1lIjoiR2lhbyBk4buLY2ggdmnDqm4gVGnhu4FuIFBob25nIiwic3RhZmZJZCI6NDI0fQ.UFqGcqx17IQqsOTP_sSbmAdMDLYIb99W4grFCVxhE7DFeCVeq7E4I1I4ywHqKC8BlRTClUAHGjFzgiV20yy6_oJNGCSFHvpFQEBBwFF76rpuQUOyFRamQ1Pyy47klpOpFmEA1hDo6JjB_EvHkKrDDfLXMiqSJomCqpZ8EJFQiSQh2gVM4tshj9uMumES9J08fb_FcgaOXx1BFm3_C-f_jw5lhcrbmCkCdec16ylUjN1YFpfLLm-pwKfWa94GlB1ZKK-_SyawseHb8kLSUWyCqW_jybC0WPsdw928ki4IXdanF9yH0SCjx2hZSJZNY92MNr413cMtE3-7Mjqh3LYPdA"
+          },
+          {
+            "key": "content-type",
+            "value": "application/json"
+          },
+          {
+            "key": "origin",
+            "value": "https://bdvn-dev.postpay.vn"
+          },
+          {
+            "key": "priority",
+            "value": "u=1, i"
+          },
+          {
+            "key": "referer",
+            "value": "https://bdvn-dev.postpay.vn/"
+          },
+          {
+            "key": "sec-ch-ua",
+            "value": "\"Chromium\";v=\"148\", \"Google Chrome\";v=\"148\", \"Not/A)Brand\";v=\"99\""
+          },
+          {
+            "key": "sec-ch-ua-mobile",
+            "value": "?0"
+          },
+          {
+            "key": "sec-ch-ua-platform",
+            "value": "\"Windows\""
+          },
+          {
+            "key": "sec-fetch-dest",
+            "value": "empty"
+          },
+          {
+            "key": "sec-fetch-mode",
+            "value": "cors"
+          },
+          {
+            "key": "sec-fetch-site",
+            "value": "same-site"
+          },
+          {
+            "key": "user-agent",
+            "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36"
+          },
+          {
+            "key": "staffId",
+            "value": "424"
+          },
+          {
+            "key": "ServiceCode",
+            "value": "NHCMCL"
+          },
+          {
+            "key": "MerchantCode",
+            "value": "MBBANK"
+          },
+          {
+            "key": "Signature",
+            "value": "BJPxt1VcV1A9pD829bSdmZP0i67d+3uZ05a3BtCQG8HfFZYAM7TY+uw8C8YPvfRJ/m7czYwHuz8v+e2e0o9e2sn/A2W/DzxptEFj6VbgeDN4Cju7Kjugqs/EKp8AdnasovndkDFZw2ZDkpQm6kscGhYgT6zvNyoTuUj3cL9v62jl8e6VnO+FRqacSysw7jKZ3aBQYtDD+Z703MB+c2Am58JbeUNYB7eEbcPPoPSwtu6gqvwgzxhkmDKRdNCXmz6WLEcrMunOK6INo+B6wOwm9LSSCfQk55Dw16N8cOUjo+z5ebVOdUBtCeQoqIt5q4Hr5M97VsvM86BddbqB0l0Vvw=="
+          },
+          {
+            "key": "TimeStamp",
+            "value": "2026-06-19 14:00:00"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"requestId\": \"5293532366\",\n  \"financialCode\": \"NHCMCL\",\n  \"referenceId\": \"1665854\",\n  \"type\": 1,\n  \"note\": \"string\",\n  \"updateContractNo\": \"string\",\n  \"cancelPaymentAmount\": 100000, \n\"token\": \"eyJhbGciOiJIUzI1NiJ9.eyJtZXJjaGFudElkIjoxNSwic3ViIjoibWJiYW5rcHBjIiwiaWF0IjoxNzkyMTIwNzY1LCJleHAiOjE3OTIxMzE1NjV9.-H2EmROf8bdhjX2FnDXm1HJlOuQGyG-aek5alc4CVY0\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.45:6105/merchant/v1/cancel",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "45"
+          ],
+          "port": "6105",
+          "path": [
+            "merchant",
+            "v1",
+            "cancel"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"mbbankppc\",\n  \"password\": \"3s{JD-VENBFw!aOv\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://172.18.30.45:8806/mc-account/auth/login",
+          "protocol": "http",
+          "host": [
+            "172",
+            "18",
+            "30",
+            "45"
+          ],
+          "port": "8806",
+          "path": [
+            "mc-account",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

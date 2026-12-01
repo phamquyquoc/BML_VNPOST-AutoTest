@@ -1,0 +1,84 @@
+name: Nightly Build - Playwright Automation
+
+on:
+  schedule:
+    # 02:00 sáng hàng ngày theo giờ Việt Nam (GMT+7) = 19:00 UTC
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+    inputs:
+      test_suite:
+        description: 'Chọn bộ test muốn chạy'
+        required: true
+        default: 'cob105-headless'
+        type: choice
+        options:
+          - cob105-headless
+          - api
+          - all
+
+jobs:
+  nightly-test:
+    name: Nightly E2E & API Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    env:
+      CI: 'true'
+      BASE_URL: ${{ vars.BASE_URL }}
+      TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
+      TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+      KIBANA_USERNAME: ${{ secrets.KIBANA_USERNAME }}
+      KIBANA_PASSWORD: ${{ secrets.KIBANA_PASSWORD }}
+      KIBANA_DISCOVER_URL: ${{ vars.KIBANA_DISCOVER_URL }}
+      API_USERNAME: ${{ secrets.API_USERNAME }}
+      API_PASSWORD: ${{ secrets.API_PASSWORD }}
+      API_LOGIN_URL: ${{ vars.API_LOGIN_URL }}
+      API_INQUIRY_URL: ${{ vars.API_INQUIRY_URL }}
+      API_PAYMENT_URL: ${{ vars.API_PAYMENT_URL }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium browser
+        if: ${{ github.event.inputs.test_suite != 'api' }}
+        run: npx playwright install --with-deps chromium
+
+      - name: Run COB-105 Headless Tests (Inquiry & Payment)
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.test_suite == 'cob105-headless' }}
+        run: npm run test:cob105:headless
+
+      - name: Run API Sheet Verification
+        if: ${{ github.event.inputs.test_suite == 'api' }}
+        run: npm run test:api
+
+      - name: Run All Playwright Tests
+        if: ${{ github.event.inputs.test_suite == 'all' }}
+        run: npm test
+
+      - name: Upload Playwright HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ github.run_number }}
+          path: playwright-report/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Upload Test Results (Screenshots / Videos / Traces)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ github.run_number }}
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
